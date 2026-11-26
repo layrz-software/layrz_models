@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: goldenm-software/layrz-actions/.github/actions/check-dart@v1
+      - uses: layrz-software/layrz-actions/.github/actions/check-dart@v1
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           run-tests: false
@@ -91,7 +91,7 @@ jobs:
           cache-sdk: true
           cache-key: ${{ runner.os }}-flutter-${{ hashFiles('pubspec.yaml') }}
 
-      - uses: goldenm-software/layrz-actions/.github/actions/coverage-comment@v1
+      - uses: layrz-software/layrz-actions/.github/actions/coverage-comment@v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           enable-dart: true
@@ -104,7 +104,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: goldenm-software/layrz-actions/.github/actions/changelog@v1
+      - uses: layrz-software/layrz-actions/.github/actions/changelog@v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           post-comment: true
