@@ -29,9 +29,6 @@ export 'src/i18n/i18n.dart';
 // import 'src/sdm/sdm.dart';
 export 'src/sdm/sdm.dart';
 
-// import 'src/tenvio/tenvio.dart';
-export 'src/tenvio/tenvio.dart';
-
 // import 'src/users/users.dart';
 export 'src/users/users.dart';
 
@@ -76,6 +73,7 @@ part 'src/trigger_converters.dart';
 part 'src/modbus_converters.dart';
 part 'src/concierge_converters.dart';
 part 'src/care_protocols_converters.dart';
+part 'src/tenvio_converters.dart';
 
 // Helper enums
 enum LayrzListingFormat {

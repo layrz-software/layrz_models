@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.49.0
+
+- Bumped `layrz_sdk` to `^4.42.0`.
+- Removed the `tenvio` module and `TenvioDestinationSetup` from `users`: `TenvioMatrixItem`, `TenvioItem`, `TenvioItemQuantity`, `TenvioOrder`, `TenvioPackage`, `TenvioPackageQuantity`, `TenvioPackageHistory`, `TrackedTenvioPackage`, `TenvioDispatchGuide`, `TenvioDriver`, `TenvioMonitorAccess`, `TenvioCustomProperty`, `TenvioUnregisteredUser`, `TenvioDestinationSetup`, their `*Input` classes, `TenvioBulkInput` and the enums `TenvioOrderStatus`, `TenvioPackageStatus`, `TenvioDispatchGuideStatus`, `TenvioItemLocation`, `TenvioDestinationType` and `TenvioPropertyDataType` now come from `layrz_sdk` 4.42.0 and are re-exported by `package:layrz_models/layrz_models.dart` with the same names. The SDK also adds `TenvioOrderPhotos`, `TenvioRoute`, `TenvioHomeDriverItem`, `TenvioHomeDispatchGuideItem`, `TenvioItemStatus`, `TenvioOrderPhotoStatus` and `LabelFormat`, plus API callers (fetch, save, delete and workflow actions) on the entities.
+- Kept for compatibility: `TenvioPhotos` as a `@Deprecated` typedef of `TenvioOrderPhotos`, and the `@Deprecated` converters `TenvioDestinationTypeConverter`, `TenvioDispatchGuideStatusConverter`, `TenvioOrderStatusConverter`, `TenvioPackageStatusConverter`, `TenvioItemLocationConverter`, `TenvioPropertyDataTypeConverter` and their `OrNull` variants, which delegate to the enums' `fromJson`/`toJson`.
+- BREAKING (no alias possible):
+  - `TenvioPhotos`/`TenvioOrderPhotos.urls` is now `List<String>` (it was a single `String?`) and `packagedId` is now `packageId`.
+  - `TenvioPropertyDataType.mutipleChoices` is now `multipleChoices` (the wire value `MULTIPLE_CHOICES` is unchanged).
+  - Removed `TenvioItem.movements`, `TenvioOrder.packedImage`, `TenvioItemMovement` and `DropoffFailedReason`.
+  - `TenvioDispatchGuideInput` no longer has `warehouseId` nor `status`, and its `save` answers `badRequest` locally when `id` is `null`.
+  - Nullability changes: `TenvioMatrixItem.code`, `TenvioOrder.warehouse` and `warehouseId`, `TenvioDriver.name`, `TenvioDispatchGuide.ownerId`, `TenvioUnregisteredUser.name` and `email` are now nullable.
+  - `TenvioDestinationType.fromJson` and the other new enums (`TenvioItemStatus`, `TenvioOrderPhotoStatus`, `LabelFormat`) return `null` for unknown values instead of throwing. The old `TenvioDestinationTypeConverter` still throws.
+  - Status colors are plain `Color` values instead of Material `Colors`.
+  - The SDK callers send the API token in the `Authorization` header and require `appId`.
+- Picked up from `layrz_sdk` 4.42.0: the default of `ReportSchedulerInput.relativeTime` is now `RelativeChoices.yesterday` (it was `unknown`), and `save` never sends `unknown`.
+- The tests of the moved types moved to `layrz_sdk`. Added tests for the re-exports and the deprecated converters.
+
 ## 3.48.0
 
 - Bumped `layrz_sdk` to `^4.25.0`.

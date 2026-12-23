@@ -58,24 +58,6 @@ Map<String, dynamic> _$InviteLinkToJson(_InviteLink instance) =>
       'createdAt': const TimestampConverter().toJson(instance.createdAt),
     };
 
-_TenvioDestinationSetup _$TenvioDestinationSetupFromJson(
-  Map<String, dynamic> json,
-) => _TenvioDestinationSetup(
-  address: json['address'] as String? ?? '',
-  latitude: (json['latitude'] as num?)?.toDouble(),
-  longitude: (json['longitude'] as num?)?.toDouble(),
-  addressIsPlusCode: json['addressIsPlusCode'] as bool? ?? false,
-);
-
-Map<String, dynamic> _$TenvioDestinationSetupToJson(
-  _TenvioDestinationSetup instance,
-) => <String, dynamic>{
-  'address': instance.address,
-  'latitude': instance.latitude,
-  'longitude': instance.longitude,
-  'addressIsPlusCode': instance.addressIsPlusCode,
-};
-
 _AccessibilityInput _$AccessibilityInputFromJson(Map<String, dynamic> json) =>
     _AccessibilityInput(
       userId: json['userId'] as String?,
