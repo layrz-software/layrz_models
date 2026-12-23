@@ -8,5 +8,4 @@ part 'users.g.dart';
 
 part 'src/brickhouse_user.dart';
 part 'src/invite.dart';
-part 'src/tenvio_setup.dart';
 part 'src/accessibility.dart';
